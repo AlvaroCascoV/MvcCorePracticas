@@ -31,5 +31,41 @@ namespace MvcCorePracticas.Controllers
             }
             return View();
         }
+
+        public IActionResult ConjeturaCollatz()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult ConjeturaCollatz(int?numero)
+        {
+            List<int?> numerosCollatz = new List<int?>();
+            ViewData["MENSAJE"]="";
+            if (numero!=null)
+            {
+                numerosCollatz.Add(numero);
+                while (numero!=1)
+                {
+                    if ((numero % 2)==0)
+                    {
+                        numero = numero / 2;
+                    }
+                    else
+                    {
+                        numero = (numero * 3) + 1;
+                    }
+                    numerosCollatz.Add(numero);
+                }
+                foreach (int? num in numerosCollatz)
+                {
+                    ViewData["MENSAJE"] += num.ToString() + ",";
+                }
+            }
+            else
+            {
+                ViewData["MENSAJE"] = "numero no valido";
+            }
+            return View();
+        }
     }
 }
