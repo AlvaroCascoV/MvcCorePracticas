@@ -1,0 +1,12 @@
+﻿<h1>Menu Matematicas</h1>
+<ul class="navbar-nav flex-grow-1">
+    <li class="nav-item">
+        @Html.ActionLink("Suma get"
+                ,"SumarNumerosGet"
+                ,"Matematicas"
+                ,new{numero1 = 2, numero2 = 5})
+    </li>
+    <li class="navbar-nav flex-grow-1">
+        <a asp-controller="Matematicas" asp-action="SumarNumerosPost">Suma Post</a>
+    </li>
+</ul>
