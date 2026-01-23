@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MvcCorePracticas.Models;
 
 namespace MvcCorePracticas.Controllers
 {
@@ -66,6 +67,24 @@ namespace MvcCorePracticas.Controllers
                 ViewData["MENSAJE"] = "numero no valido";
             }
             return View();
+        }
+
+        public IActionResult TablaMultiplicar()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult TablaMultiplicar(int numero)
+        {
+            TablaMulti model = new TablaMulti();
+            for (int i = 1; i <=10 ; i++)
+            {
+                string operacion = numero + "*" + i;
+                int resul = numero * i;
+                model.resultados.Add(resul);
+                model.operaciones.Add(operacion);
+            }
+            return View(model);
         }
     }
 }

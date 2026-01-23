@@ -1,0 +1,32 @@
+﻿@model TablaMulti
+
+<h1>Tabla de multiplicar</h1>
+<form method="post">
+    <label>Numero: </label>
+    <input type="text" name="numero" class="form-control" />
+    <button class="btn btn-success">Mostrar Tabla</button>
+</form>
+
+@if (Model != null)
+{
+    
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Operacion</th>
+            <th>Resultado</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (int i = 0; i<=9; i ++)
+        {
+        <tr>
+            <td>@Model.operaciones[i]</td>
+                
+            <td>@Model.resultados[i]</td>
+        </tr>
+        }
+    </tbody>
+</table>
+
+}
